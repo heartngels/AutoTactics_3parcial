@@ -13,8 +13,23 @@ Console.WriteLine($"{archer.Name}: {archer.Health} de vida");
 Console.WriteLine($"{knight.Name}: {knight.Health} de vida");
 */
 
-Unit archer = new Unit("Arquero", 6, 2);   // vida 6
+Unit archer = new Unit("Arquero", 20, 2);   // vida 6
 archer.TakeDamage(4);
 archer.TakeDamage(4);
 Console.WriteLine(archer.Health);
 Console.WriteLine(archer.IsAlive);
+
+Unit warrior = new Unit("Guerrero", 7, 3);   // vida 8
+archer.TakeDamage(4);
+archer.TakeDamage(4);
+Console.WriteLine(warrior.Health);
+Console.WriteLine(warrior.IsAlive);
+
+Unit attacker = warrior;
+Unit defender = archer;
+int turn = 1; 
+while (attacker.IsAlive);
+{
+   defender.TakeDamage(attacker.Damage);
+   turn++;
+}
