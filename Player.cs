@@ -1,3 +1,5 @@
+namespace Auto_Tactics_CLI;
+
 public class Player
 {
     private const int ArmyCapacity = 3;

@@ -17,14 +17,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f53b1562-ddaa-4b1b-86ad-726fdbf6a794" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/battle.cs/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/battle.cs/battle.cs.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/battle/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/battle/battle.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/s04/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/s04/s04.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Auto Tactics CLI/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Auto Tactics CLI/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Auto Tactics CLI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Auto Tactics CLI/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Player.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,7 +33,13 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Army.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Auto Tactics CLI/battle.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/ConsoleKit.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/ConsoleView.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Player.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Program.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Unit.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/battle.cs/Program.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/battle/Program.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/s04/Program.cs" root0="FORCE_HIGHLIGHTING" />
@@ -50,61 +51,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000054049998344" />
-      <entry key="S5" value="1.0181269765439211" />
-      <entry key="S10" value="1.2943392923699162" />
-      <entry key="S30" value="3.2159949940984425" />
-      <entry key="S60" value="5.799135353308372" />
-      <entry key="M2" value="10.666465504919001" />
-      <entry key="M5" value="19.065099925844333" />
-      <entry key="M10" value="24.332654274844593" />
-      <entry key="M15" value="27.878473796056372" />
-      <entry key="M30" value="50.4795443552212" />
-      <entry key="H1" value="120.02224497988978" />
-      <entry key="H2" value="217.2434142180889" />
-      <entry key="H4" value="300.66606357618446" />
-      <entry key="D1" value="398.4839330097982" />
-      <entry key="W1" value="418.54954705478923" />
+      <entry key="MS100" value="1.044286638799919" />
+      <entry key="MS500" value="2.513267798497342" />
+      <entry key="S2" value="5.06385388184462" />
+      <entry key="S5" value="6.11250872159329" />
+      <entry key="S10" value="6.538215991121324" />
+      <entry key="S30" value="7.107715784426675" />
+      <entry key="S60" value="8.75613408671111" />
+      <entry key="M2" value="14.74604090135957" />
+      <entry key="M5" value="31.913721073855513" />
+      <entry key="M10" value="50.42453621800458" />
+      <entry key="M15" value="65.64665701578247" />
+      <entry key="M30" value="103.66017457688714" />
+      <entry key="H1" value="170.1220075819859" />
+      <entry key="H2" value="280.23583785207734" />
+      <entry key="H4" value="401.63809099330797" />
+      <entry key="D1" value="576.6981597955705" />
+      <entry key="W1" value="616.9340239164765" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.225073858507181E-308" />
-      <entry key="MS500" value="2.9476022969691905E-62" />
-      <entry key="S2" value="4.14353969411513E-16" />
-      <entry key="S5" value="7.099817786685384E-7" />
-      <entry key="S10" value="9.243183827543488E-4" />
-      <entry key="S30" value="0.15116028547526622" />
-      <entry key="S60" value="0.6308059050875782" />
-      <entry key="M2" value="1.3499856273517885" />
-      <entry key="M5" value="2.169365467528721" />
-      <entry key="M10" value="2.5531021963949825" />
-      <entry key="M15" value="2.7311965427318725" />
-      <entry key="M30" value="3.3761561211320537" />
-      <entry key="H1" value="5.065166639985395" />
-      <entry key="H2" value="7.3335337313037705" />
-      <entry key="H4" value="9.24736252388882" />
-      <entry key="D1" value="11.46875898714658" />
-      <entry key="W1" value="11.922112133879342" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.3850632088600135E-251" />
+      <entry key="S2" value="1.9291562235279345E-63" />
+      <entry key="S5" value="8.206324111802471E-26" />
+      <entry key="S10" value="2.8714006206539627E-13" />
+      <entry key="S30" value="8.014283503547091E-5" />
+      <entry key="S60" value="0.014252205589034865" />
+      <entry key="M2" value="0.22316279195693667" />
+      <entry key="M5" value="1.2665706641273449" />
+      <entry key="M10" value="2.606150420323798" />
+      <entry key="M15" value="3.6690414519275785" />
+      <entry key="M30" value="5.941768945335805" />
+      <entry key="H1" value="8.860709340673662" />
+      <entry key="H2" value="12.509436913401538" />
+      <entry key="H4" value="16.02828993495009" />
+      <entry key="D1" value="20.76030307699022" />
+      <entry key="W1" value="21.815601729332414" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8585654364377537" />
-      <entry key="MS500" value="0.9699619103417348" />
-      <entry key="S2" value="0.9924078881027014" />
-      <entry key="S5" value="1.0118562139250409" />
-      <entry key="S10" value="1.2629811931916837" />
-      <entry key="S30" value="3.2472091008265243" />
-      <entry key="S60" value="6.254316185398857" />
-      <entry key="M2" value="11.839074154077363" />
-      <entry key="M5" value="21.119087055247512" />
-      <entry key="M10" value="26.816874195582074" />
-      <entry key="M15" value="30.560111784856183" />
-      <entry key="M30" value="53.825332931546356" />
-      <entry key="H1" value="125.06627379700768" />
-      <entry key="H2" value="224.56274421702446" />
-      <entry key="H4" value="309.9048561110982" />
-      <entry key="D1" value="409.9509868041638" />
-      <entry key="W1" value="430.4714076183833" />
+      <entry key="MS100" value="0.9456705871841808" />
+      <entry key="MS500" value="2.418725443913025" />
+      <entry key="S2" value="4.888261757907806" />
+      <entry key="S5" value="5.9960464709656405" />
+      <entry key="S10" value="6.468806913382112" />
+      <entry key="S30" value="7.077973450338915" />
+      <entry key="S60" value="8.739542588950222" />
+      <entry key="M2" value="14.913460548339323" />
+      <entry key="M5" value="33.10238603393874" />
+      <entry key="M10" value="52.96273841818679" />
+      <entry key="M15" value="69.25737061789036" />
+      <entry key="M30" value="109.55904937805055" />
+      <entry key="H1" value="178.95135787395222" />
+      <entry key="H2" value="292.72317877226357" />
+      <entry key="H4" value="417.6523021805688" />
+      <entry key="D1" value="597.4554546562885" />
+      <entry key="W1" value="638.7491751393254" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -258,7 +259,8 @@
     <MESSAGE value="Etapa 1: Guerrero y Arquero con ataques" />
     <MESSAGE value="ej: 2, 3" />
     <MESSAGE value="&quot;Etapa 2: vida encapsulada e IsAlive&quot;" />
-    <option name="LAST_COMMIT_MESSAGE" value="&quot;Etapa 2: vida encapsulada e IsAlive&quot;" />
+    <MESSAGE value="s02 avances" />
+    <option name="LAST_COMMIT_MESSAGE" value="s02 avances" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -275,19 +277,6 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Auto Tactics CLI/Program.cs</url>
-          <line>2</line>
-          <properties documentPath="C:\Users\Fern\OneDrive\Documentos\UNIVERSIDAD\5o SEMESTRE\Programación\Auto Tactics CLI\Auto Tactics CLI\Program.cs" containingFunctionPresentation="">
-            <startOffsets>
-              <option value="28" />
-            </startOffsets>
-            <endOffsets>
-              <option value="33" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
