@@ -40,6 +40,7 @@ Console.WriteLine(player.Gold);
 
 // 2 
 
+/*
 Unit warrior = new Unit("Guerrero", 12, 4);   // vida 12
 warrior.TakeDamage(2);
 warrior.TakeDamage(2);
@@ -87,8 +88,41 @@ Console.WriteLine(player.Gold);
 
 bool pudoGastar = player.TrySpend(2);
 Console.Write("Gastar 2: " + pudoGastar);
-Console.WriteLine(",oro restante " + player.Gold);
+Console.WriteLine(",oro restante: " + player.Gold);
 
 bool pudoGastar2 = player.TrySpend(2);
 Console.Write("Gastar 2: " + pudoGastar2);
-Console.WriteLine(", oro restante " + player.Gold);
+Console.WriteLine(", oro restante: " + player.Gold);
+*/ 
+
+// 3
+
+Console.Write("\n\n\n");
+
+ConsoleView view = new ConsoleView();
+Player player = new Player();
+
+player.Army.TryAdd(new Unit("Guerrero", 12, 4));
+player.Army.TryAdd(new Unit("Arquero", 6, 2));
+player.Army.TryAdd(new Unit("Mago", 4, 2));
+
+if (!player.Army.TryAdd(new Unit("Guerrero", 12, 4)))
+{
+   view.ShowMessage("La fila está llena: ya no cabe el cuarto Guerrero.");
+}
+view.ShowArmy("Fila inicial: ", player.Army);
+
+player.Army.Swap(0,2);
+view.ShowArmy("\n Después de intercambiar posiciones: ", player.Army);
+
+//En caso de perder un jugador
+var mago = player.Army.GetUnit(0);
+mago.TakeDamage(10);
+view.ShowArmy("\n Después de recibir daño: ", player.Army);
+
+var aliveUnits = player.Army.GetAliveUnits();
+Console.WriteLine("\nUnidades vivas:");
+foreach (var u in aliveUnits)
+{
+   Console.WriteLine(u.Name);
+}

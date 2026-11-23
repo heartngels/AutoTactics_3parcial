@@ -13,10 +13,12 @@ public class Army
 
     public bool TryAdd(Unit unit)
     {
-        if (IsFull) return false;
+        if (IsFull)
+        {
+            return false;
+        }
 
         units.Add(unit);
-
         return true;
     }
 
