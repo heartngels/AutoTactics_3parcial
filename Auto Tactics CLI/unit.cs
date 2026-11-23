@@ -33,11 +33,15 @@ public class Unit
 // Molde de cualquier unidad del juego.
 public class Unit
 {
+    // Se asignan una sola vez, en el constructor.
     public string Name { get; }
     public int MaxHealth { get; }
-    public int Health { get; private set; }
     public int Damage { get; }
+    
     public int Stars { get; }
+
+    // Cualquiera puede leer la vida, pero solo la clase puede cambiarla.
+    public int Health { get; private set; }
 
     // Propiedad calculada: se evalúa cada vez que se consulta.
     public bool IsAlive => Health > 0;
@@ -57,7 +61,7 @@ public class Unit
         // La vida nunca baja de 0.
         Health = Math.Max(Health - amount, 0);
     }
-
+    
     public List<Unit> Attack(Army enemies)
     {
         // Toda unidad golpea al enemigo vivo más cercano (el que está al frente).
@@ -67,14 +71,14 @@ public class Unit
         {
             targets.Add(aliveEnemies[0]);
         }
-
+ 
         foreach (Unit target in targets)
         {
             target.TakeDamage(Damage);
         }
         return targets;
     }
-
+ 
     private int ApplyStars(int baseValue)
     {
         // Una unidad de 2★ tiene ×1.5 de vida y daño, truncado a entero.
