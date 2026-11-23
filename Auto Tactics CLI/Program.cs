@@ -1,7 +1,6 @@
 ﻿using Auto_Tactics_CLI;
-
+// -------------------------- 1 --------------------------------
 /*
-
 it warrior = new Unit("Guerrero", 12, 4);   // vida 12
 warrior.TakeDamage(2);
 warrior.TakeDamage(2);
@@ -38,7 +37,7 @@ Console.WriteLine(pudoGastar);
 Console.WriteLine(player.Gold);
 */ 
 
-// 2 
+// ------------------------- 2 -----------------------------
 
 /*
 Unit warrior = new Unit("Guerrero", 12, 4);   // vida 12
@@ -95,8 +94,8 @@ Console.Write("Gastar 2: " + pudoGastar2);
 Console.WriteLine(", oro restante: " + player.Gold);
 */ 
 
-// 3
-
+// --------------------- 3 -------------------------
+/*
 Console.Write("\n\n\n");
 
 ConsoleView view = new ConsoleView();
@@ -125,4 +124,26 @@ Console.WriteLine("\nUnidades vivas:");
 foreach (var u in aliveUnits)
 {
    Console.WriteLine(u.Name);
+}
+*/
+
+// ------------------------- 4 ---------------------------
+
+
+
+ConsoleView view = new ConsoleView();
+List<Army> waves = new WaveData().CreateWaves();
+
+Player player = new Player();
+player.Army.TryAdd(new Unit("Guerrero", 12, 4, 1));
+player.Army.TryAdd(new Unit("Arquero", 6, 2, 1));
+
+// waves[0] es la oleada 1: la lista empieza en 0.
+Battle battle = new Battle(player.Army, waves[0]);
+view.ShowMessage("Combate contra la oleada 1 (solo ataca el jugador)");
+
+for (int i = 0; i < 4; i++)
+{
+   BattleEvent battleEvent = battle.NextTurn();
+   view.ShowTurn(battle, battleEvent);
 }
