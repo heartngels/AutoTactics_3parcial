@@ -1,5 +1,6 @@
 namespace Auto_Tactics_CLI;
-// Combate automático entre dos ejércitos, un turno a la vez.
+/*
+    // Combate automático entre dos ejércitos, un turno a la vez.
 public class Battle
 {
     private List<BattleEvent> log = new List<BattleEvent>();
@@ -15,7 +16,7 @@ public class Battle
     
     public Army PlayerArmy { get; }
     public Army EnemyArmy { get; }
- 
+    
     public int TurnCount => log.Count;
     
     public bool IsOver => PlayerArmy.IsDefeated || EnemyArmy.IsDefeated;
@@ -73,6 +74,101 @@ public class Battle
 
         // Se cambia el turno al otro bando.
         isPlayerTurn = !isPlayerTurn;
+        return battleEvent;
+    }
+ 
+    // Siguiente unidad viva después de lastIndex. Al llegar al final de la fila, vuelve al inicio.
+    private int FindNextAlive(Army army, int lastIndex)
+    {
+        int index = (lastIndex + 1) % army.Count;
+        while (!army.GetUnit(index).IsAlive)
+        {
+            index = (index + 1) % army.Count;
+        }
+        return index;
+    }
+}
+*/
+
+ // Combate automático entre dos ejércitos, un turno a la vez.
+public class Battle
+{
+    private List<BattleEvent> log = new List<BattleEvent>();
+    // Índice de la última unidad que actuó en el bando del jugador. -1: todavía no actúa nadie.
+    private int playerCursor = -1;
+    
+    
+    // Índice de la última unidad que actuó en el bando enemigo.
+    private int enemyCursor = -1;
+    // Indica quién tiene el turno. true = jugador.
+    private bool isPlayerTurn = true; 
+    
+    
+    public Army PlayerArmy { get; }
+    public Army EnemyArmy { get; }
+    
+    public int TurnCount => log.Count;
+    
+    public bool IsOver => PlayerArmy.IsDefeated || EnemyArmy.IsDefeated;
+
+    public bool PlayerWon => EnemyArmy.IsDefeated && !PlayerArmy.IsDefeated;
+
+    public int SurvivorCount => EnemyArmy.GetAliveUnits().Count ;
+ 
+    public Battle(Army playerArmy, Army enemyArmy)
+    {
+        PlayerArmy = playerArmy;
+        EnemyArmy = enemyArmy;
+    }
+ 
+    // Resuelve un turno. Solo debe llamarse mientras IsOver sea false.
+    public BattleEvent NextTurn()
+    {
+        Army attackers;
+        Army defenders;
+        int cursor;
+
+        if (isPlayerTurn)
+        {
+            attackers = PlayerArmy;
+            defenders = EnemyArmy;
+            cursor = playerCursor;
+        }
+        else
+        {
+            attackers = EnemyArmy;
+            defenders = PlayerArmy;
+            cursor = enemyCursor;
+        }
+
+        cursor = FindNextAlive(attackers, cursor);
+        Unit attacker = attackers.GetUnit(cursor);
+        int combatPosition = attackers.GetCombatPosition(attacker);
+
+        BattleEvent battleEvent;
+        if (attacker.CanAttackFrom(combatPosition))
+        {
+            List<Unit> targets = attacker.Attack(defenders);
+            battleEvent = new BattleEvent(attacker, targets, attacker.Damage, false);
+        }
+        else
+        {
+            // Pierde su turno: no alcanza a ningún enemigo.
+            battleEvent = new BattleEvent(attacker, new List<Unit>(), 0, true);
+        }
+
+        // Se guarda el cursor del bando que actuó y se cede el turno al otro bando.
+        if (isPlayerTurn)
+        {
+            playerCursor = cursor;
+        }
+        else
+        {
+            enemyCursor = cursor;
+        }
+        isPlayerTurn = !isPlayerTurn;
+
+        log.Add(battleEvent);
         return battleEvent;
     }
  

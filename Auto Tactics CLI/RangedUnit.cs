@@ -12,3 +12,4 @@ public abstract class RangedUnit : Unit
         return true;
     }
 }
+
