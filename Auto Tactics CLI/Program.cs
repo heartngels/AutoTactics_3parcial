@@ -230,7 +230,7 @@ public class Gem
    }
 }
 */
-
+/*
 ConsoleView view = new ConsoleView();
 List<Army> waves = new WaveData().CreateWaves();
 
@@ -251,3 +251,38 @@ while (!battle.IsOver)
    view.ShowTurn(battle, battleEvent);
 }
 view.ShowResult(battle);
+*/
+ 
+/*
+ConsoleView view = new ConsoleView();
+Shop shop = new Shop();
+shop.Refresh();
+
+for (int i = 0; i < shop.OfferCount; i++)
+{
+   Unit? offer = shop.GetUnit(i);
+   if (offer != null)
+   {
+      view.ShowMessage($"Espacio {i + 1}: {offer.Name} ({offer.Cost})");
+   }
+}
+*/
+
+ConsoleView view = new ConsoleView();
+Player player = new Player();
+Shop shop = new Shop();
+player.Earn(3); 
+shop.Refresh();
+
+// Prueba de compra
+view.ShowMessage($"Oro: {player.Gold}  | Fila: {player.Army.Count}/{player.Army.Capacity}");
+Unit? offer = shop.GetOffer(0);
+bool bought = shop.TryBuy(0, player);
+view.ShowMessage($"Compré {offer}: {bought} | Oro: {player.Gold} | Fila: {player.Army.Count}/{player.Army.Capacity}");
+
+for (int i = 0; i < player.Army.Capacity; i++)
+{
+   int goldBefore = player.Gold;
+   bool rerolled = shop.TryReroll(player);
+   view.ShowMessage($"Renovar: {rerolled} | Oro: {goldBefore} -> {player.Gold}");
+}
