@@ -83,6 +83,11 @@ public abstract class Unit
         return targets;
     }
     
+    public void Restore()
+    {
+        Health = MaxHealth;
+    }
+    
     public override string ToString()
     {
         return $"{Name} {Stars}★";
